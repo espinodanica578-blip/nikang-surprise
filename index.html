@@ -1,0 +1,601 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise for You ♡</title>
+
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;padding:65px 18px;min-height:100vh;overflow-x:hidden;
+ background:#a5ad83;
+ background-image:radial-gradient(#d0d2b2 1px,transparent 1px),radial-gradient(#7e8964 1px,transparent 1px);
+ background-size:18px 18px,29px 29px;
+ background-position:0 0,8px 9px;
+ color:#46543b;font-family:Georgia,serif;text-align:center;
+}
+.content{
+ position:relative;z-index:2;max-width:900px;margin:auto;
+ background:rgba(239,234,207,.92);padding:35px 20px;
+ border:2px dashed #a5a47c;
+ box-shadow:5px 7px 0 rgba(65,78,47,.25);
+ animation:pageEnter 1.2s ease both;
+}
+@keyframes pageEnter{
+ from{opacity:0;transform:translateY(35px) scale(.96);filter:blur(5px)}
+ to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+}
+h1{font-size:40px;color:#486b43}
+h2{font-size:32px;color:#526b43}
+p{font-size:18px}
+button{
+ background:#697b4e;color:white;border:2px dashed #e8e2c6;
+ padding:14px 25px;border-radius:4px;font-size:16px;
+ cursor:pointer;font-family:Georgia,serif;
+ box-shadow:3px 4px 0 #455438;
+ transition:transform .3s,background .3s,box-shadow .3s;
+}
+button:hover{background:#52643d;transform:translateY(-4px) rotate(-2deg) scale(1.04);box-shadow:5px 8px 0 #455438}
+button:active{transform:scale(.96)}
+button:disabled{opacity:.6;cursor:wait}
+
+/* SCRAPBOOK DECORATIONS */
+.paper{position:fixed;z-index:0;pointer-events:none;box-shadow:2px 4px 8px #65704e}
+.paper-one{width:190px;height:140px;background:#e7dfbd;top:8%;left:-35px;transform:rotate(-12deg)}
+.paper-two{width:170px;height:130px;background:#d5d7b5;bottom:8%;right:-30px;transform:rotate(13deg)}
+.paper-three{width:130px;height:100px;background:#e9dfc7;top:45%;right:-35px;transform:rotate(-9deg)}
+.paper-four{width:140px;height:100px;background:#c5cba5;bottom:25%;left:-35px;transform:rotate(10deg)}
+.sticker{position:fixed;z-index:0;pointer-events:none;color:#48583a;text-shadow:1px 2px 1px #e8e1c7}
+.flower{font-size:55px}.heart{font-size:48px}.star{font-size:42px}.bow{font-size:65px}
+.sticker-one{top:8%;left:4%;transform:rotate(-15deg)}
+.sticker-two{top:17%;right:5%}
+.sticker-three{bottom:12%;left:5%}
+.sticker-four{bottom:18%;right:5%}
+.sticker-five{top:55%;left:2%}
+.sticker-six{top:42%;right:3%}
+.postcard{
+ position:fixed;z-index:0;pointer-events:none;background:#e9dfc5;
+ color:#586444;padding:12px;border:3px solid #f5edd7;
+ box-shadow:2px 4px 8px #65704e;font-size:13px;letter-spacing:2px;font-weight:bold
+}
+.postcard-one{top:29%;left:-35px;transform:rotate(-12deg)}
+.postcard-two{bottom:30%;right:-30px;transform:rotate(10deg)}
+.gift-corner{
+ position:fixed;z-index:1;right:22px;top:47%;width:155px;height:340px;
+ pointer-events:none;transform:rotate(3deg)
+}
+.gift-label{
+ background:#f1e8ce;color:#65734c;display:inline-block;padding:9px 13px;
+ font-size:13px;border:1px dashed #a59b73;transform:rotate(7deg);margin-bottom:18px
+}
+.gift-box{
+ width:105px;height:90px;background:#87946b;margin:15px auto 20px;
+ position:relative;box-shadow:4px 6px 7px rgba(60,70,43,.35);border:2px solid #65734c
+}
+.gift-box:before{content:"";position:absolute;width:115px;height:19px;background:#a7ad82;border:2px solid #65734c;left:-7px;top:-15px}
+.gift-ribbon-vertical{position:absolute;width:17px;height:100%;background:#843f3b;left:42px;top:0}
+.gift-ribbon-horizontal{position:absolute;width:100%;height:14px;background:#843f3b;top:28px}
+.gift-bow{position:absolute;top:-32px;left:27px;color:#843f3b;font-size:39px;z-index:2}
+.gift-tag{position:absolute;right:-31px;bottom:3px;background:#f1e8ce;padding:7px 9px;color:#6c704b;font-size:11px;transform:rotate(9deg)}
+.little-envelope{
+ width:75px;height:52px;background:#eee4c9;border:2px solid #b5a982;
+ margin:28px auto 10px;position:relative;transform:rotate(-9deg)
+}
+.little-envelope:before{content:"♡";position:absolute;left:27px;top:10px;font-size:21px;color:#984b48}
+.envelope-caption,.lily-caption{color:#f5efd9;font-size:12px;letter-spacing:1px;text-shadow:1px 2px 3px #596444}
+.spider-lily{color:#913d3c;font-size:59px;line-height:1;text-shadow:1px 2px 2px #e9dfc5;margin:5px 0}
+.light-flare{
+ position:fixed;width:230px;height:230px;border-radius:50%;
+ pointer-events:none;z-index:0;
+ background:radial-gradient(circle,rgba(255,244,194,.35),rgba(255,239,190,.13) 35%,transparent 70%);
+ animation:flareGlow 5s ease-in-out infinite alternate
+}
+.flare-one{top:-65px;left:-60px}
+.flare-two{bottom:-65px;right:-60px;animation-delay:2s}
+@keyframes flareGlow{from{opacity:.35;transform:scale(.85)}to{opacity:1;transform:scale(1.2)}}
+.twinkle{
+ position:fixed;z-index:1;color:#fff4d2;pointer-events:none;
+ text-shadow:0 0 8px #fff1c2;animation:twinkle 2s ease-in-out infinite alternate
+}
+@keyframes twinkle{from{opacity:.2;transform:scale(.65)}to{opacity:1;transform:scale(1.2) rotate(35deg)}}
+
+/* REVEAL */
+#surprise{display:none;margin-top:35px}
+#surprise.reveal{animation:surpriseReveal 1.2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes surpriseReveal{
+ 0%{opacity:0;transform:translateY(45px) scale(.94);filter:blur(8px)}
+ 65%{opacity:1;transform:translateY(-5px) scale(1.01);filter:blur(0)}
+ 100%{transform:translateY(0) scale(1)}
+}
+.gallery{display:flex;justify-content:center;flex-wrap:wrap;gap:25px;margin-top:30px}
+.photo{
+ background:#fffdf1;padding:10px 10px 25px;width:180px;
+ border-radius:2px;box-shadow:3px 5px 10px #899071;
+ position:relative;opacity:0;
+}
+.photo:before{
+ content:"";position:absolute;width:65px;height:19px;
+ background:rgba(177,184,135,.7);top:-8px;left:58px;transform:rotate(-5deg)
+}
+.photo img{width:100%;height:180px;object-fit:cover}
+.photo p{font-size:14px;margin-bottom:0}
+#surprise.reveal .photo{animation:photoPop .8s cubic-bezier(.2,.8,.2,1) forwards}
+#surprise.reveal .photo:nth-child(1){animation-delay:.25s}
+#surprise.reveal .photo:nth-child(2){animation-delay:.55s}
+#surprise.reveal .photo:nth-child(3){animation-delay:.85s}
+@keyframes photoPop{
+ from{opacity:0;transform:translateY(35px) rotate(-8deg) scale(.8)}
+ to{opacity:1;transform:translateY(0) rotate(-3deg) scale(1)}
+}
+.photo:nth-child(even){transform:rotate(3deg)}
+.photo:hover{transform:rotate(0) scale(1.08)!important;z-index:3}
+
+/* LETTER */
+.letter{
+ max-width:700px;margin:55px auto 15px;padding:35px 30px;
+ background:#f5efd9;color:#4c5940;text-align:left;
+ border:1px solid #c8c39f;box-shadow:4px 6px 12px rgba(74,83,54,.25);
+ transform:rotate(-.5deg);opacity:0
+}
+.letter:before{
+ content:"♡ A LITTLE LETTER FOR YOU ♡";display:block;text-align:center;
+ font-size:13px;letter-spacing:3px;color:#78845b;margin-bottom:25px;
+ padding-bottom:15px;border-bottom:1px dashed #b7b48e
+}
+.letter p{font-size:16px;line-height:1.9;margin:0 0 18px}
+.letter .greeting{font-size:20px;font-weight:bold;color:#526b43}
+.letter .signature{text-align:right;font-style:italic;color:#65794e;margin-top:25px}
+.letter.unfold{animation:letterUnfold 1.4s ease forwards}
+@keyframes letterUnfold{
+ 0%{opacity:0;transform:perspective(700px) rotateX(-35deg) translateY(25px);clip-path:inset(0 0 100% 0)}
+ 100%{opacity:1;transform:perspective(700px) rotateX(0) translateY(0);clip-path:inset(0 0 0 0)}
+}
+
+/* QUESTION GAME */
+.question-game{
+ max-width:700px;margin:45px auto 20px;padding:30px 25px;
+ background:#e8e2c7;border:2px dashed #a5a47c;
+ box-shadow:4px 6px 10px rgba(74,83,54,.2);
+ color:#4c5940;text-align:left
+}
+.question-game h2{text-align:center;color:#526b43}
+.game-intro{text-align:center;font-size:15px;line-height:1.7}
+.progress-track{height:9px;background:#c8c9a9;border-radius:20px;margin:22px 0;overflow:hidden}
+.progress-fill{height:100%;width:0;background:#697b4e;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.question-number{text-align:center;font-size:13px;letter-spacing:2px;color:#78845b}
+.question-text{text-align:center;font-size:21px;font-weight:bold;line-height:1.5;margin:18px 0 25px}
+.answer-option{
+ display:block;background:#f5efd9;border:1px solid #c8c39f;
+ padding:13px;margin:10px 0;cursor:pointer;font-size:15px;
+ transition:transform .25s,background .25s,box-shadow .25s
+}
+.answer-option:hover{transform:translateX(6px);background:#dce0c1;box-shadow:2px 3px 0 #a5a47c}
+.answer-option:has(input:checked){background:#d5ddbd;border-color:#788b5c;transform:translateX(5px)}
+.answer-option input{margin-right:9px;accent-color:#697b4e}
+.custom-answer{
+ width:100%;min-height:75px;padding:12px;margin-top:15px;
+ border:1px dashed #a5a47c;background:#fffdf1;color:#46543b;
+ font-family:Georgia,serif;font-size:14px;resize:vertical
+}
+.game-buttons{display:flex;justify-content:space-between;gap:12px;margin-top:25px}
+.game-buttons button{padding:12px 18px;font-size:14px}
+#gameComplete{display:none;text-align:center;padding:20px 5px}
+#gameComplete h3{color:#526b43;font-size:25px}
+#submitMessage{font-size:14px;line-height:1.7;margin-top:15px}
+.fine-print{font-size:12px;color:#78845b;line-height:1.6;text-align:center;margin-top:14px}
+.question-game.transition-out{animation:questionExit .25s ease forwards}
+.question-game.transition-in{animation:questionEnter .45s ease both}
+@keyframes questionExit{to{opacity:0;transform:translateX(-35px)}}
+@keyframes questionEnter{from{opacity:0;transform:translateX(35px)}to{opacity:1;transform:translateX(0)}}
+
+/* FLOATING DECORATIONS */
+.floating,.sparkle,.petal{position:fixed;pointer-events:none;z-index:10}
+.floating{bottom:-30px;font-size:25px;animation:heartFloat 8s ease-in-out infinite}
+@keyframes heartFloat{
+ 0%{transform:translateY(0) rotate(0) scale(.7);opacity:0}
+ 15%{opacity:1}
+ 50%{transform:translateY(-50vh) rotate(25deg) scale(1.1)}
+ 100%{transform:translateY(-110vh) rotate(60deg) scale(.8);opacity:0}
+}
+.sparkle{color:#fff1c2;text-shadow:0 0 9px #fff0b8;animation:sparkleFloat 7s linear infinite}
+@keyframes sparkleFloat{
+ 0%{transform:translateY(30px);opacity:0}
+ 15%,85%{opacity:.9}
+ 100%{transform:translateY(-110vh) rotate(250deg);opacity:0}
+}
+.petal{top:-30px;color:#e8b9aa;animation:petalFall 10s linear infinite}
+@keyframes petalFall{
+ 0%{transform:translateY(-5vh);opacity:0}
+ 15%{opacity:.9}
+ 50%{transform:translateY(50vh) translateX(35px) rotate(180deg)}
+ 100%{transform:translateY(110vh) translateX(-30px) rotate(360deg);opacity:0}
+}
+
+/* FINAL CELEBRATION */
+.celebration{
+ position:fixed;z-index:100;pointer-events:none;font-size:25px;
+ animation:celebrationPop 2.5s ease-out forwards
+}
+@keyframes celebrationPop{
+ 0%{opacity:0;transform:translateY(0) scale(.4) rotate(0)}
+ 15%{opacity:1}
+ 100%{opacity:0;transform:translateY(-85vh) scale(1.5) rotate(180deg)}
+}
+
+@media(max-width:600px){
+ body{padding:35px 12px}
+ .content{padding:25px 12px}
+ h1{font-size:30px}
+ .postcard,.gift-corner{display:none}
+ .flower{font-size:35px}.heart{font-size:32px}.bow{font-size:40px}
+ .letter{padding:25px 18px;margin-top:40px}
+ .letter p{font-size:15px;line-height:1.8}
+ .question-game{padding:22px 15px}
+ .question-text{font-size:18px}
+ .game-buttons button{padding:11px 12px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+ <source src="love mosik.mp3" type="audio/mpeg">
+</audio>
+
+<div class="light-flare flare-one"></div>
+<div class="light-flare flare-two"></div>
+<div class="twinkle" style="top:12%;left:22%;font-size:22px">✧</div>
+<div class="twinkle" style="top:32%;left:82%;font-size:17px">✦</div>
+<div class="twinkle" style="top:72%;left:13%;font-size:19px">✧</div>
+<div class="twinkle" style="top:84%;left:76%;font-size:24px">✦</div>
+<div class="twinkle" style="top:55%;left:92%;font-size:16px">✧</div>
+<div class="twinkle" style="top:8%;left:70%;font-size:18px">✦</div>
+
+<div class="paper paper-one"></div>
+<div class="paper paper-two"></div>
+<div class="paper paper-three"></div>
+<div class="paper paper-four"></div>
+
+<div class="sticker flower sticker-one">✿</div>
+<div class="sticker heart sticker-two">♡</div>
+<div class="sticker star sticker-three">✧</div>
+<div class="sticker bow sticker-four">୨୧</div>
+<div class="sticker flower sticker-five">❀</div>
+<div class="sticker heart sticker-six">♥</div>
+
+<div class="postcard postcard-one">LOVE YOU ♡</div>
+<div class="postcard postcard-two">JUST FOR YOU</div>
+
+<div class="gift-corner">
+ <div class="gift-label">A LITTLE GIFT ♡</div>
+ <div class="gift-box">
+  <div class="gift-ribbon-vertical"></div>
+  <div class="gift-ribbon-horizontal"></div>
+  <div class="gift-bow">୨୧</div>
+  <div class="gift-tag">FOR YOU</div>
+ </div>
+ <div class="little-envelope"></div>
+ <div class="envelope-caption">OPEN WITH LOVE</div>
+ <div class="spider-lily">✿</div>
+ <div class="lily-caption">A LITTLE FLOWER FOR YOU</div>
+</div>
+
+<div class="content">
+
+ <h1>Hellooo, my babyy! ♡</h1>
+ <p>I made something special for you mah nigha :0.</p>
+ <button onclick="showSurprise()">Open your surprise! ♡</button>
+
+ <div id="surprise">
+
+  <h2>Surpriseee! ♡</h2>
+  <p>A little something made with love, just for you.</p>
+
+  <div class="gallery">
+   <div class="photo">
+    <img src="my baby .jpg" alt="My baby">
+    <p>my baby ♡</p>
+   </div>
+   <div class="photo">
+    <img src="my wombat .jpg" alt="My wombat">
+    <p>my wombat ♡</p>
+   </div>
+   <div class="photo">
+    <img src="my oppah .jpg" alt="My oppah">
+    <p>my oppah ♡</p>
+   </div>
+  </div>
+
+  <div class="letter">
+   <p class="greeting">Hello, hon.</p>
+   <p>I hope this day reminded you of how much you mean to me. It took me a while to create this, but it was worth it because I know I'm giving this to the person who matters saakin.</p>
+   <p>I hope it also reminded you that you didn't choose an ordinary girl who will let you know in just one word how much you mean to her, but you got a girl who will let you feel that you are appreciated, as long as she's breathing.</p>
+   <p>I'm so happy that you became the most unexpected person to come into my life. I know it's too early to say this because I haven't gotten to know you fully yet, pero ganahan kayko saimo. And I will shower you with love, make you feel special, and choose you. Bahala ka jan.</p>
+   <p>I hope this small virtual gift I made for you will let you feel na ganahan kay ka ni kakang.</p>
+   <p>My babyy, sana hindi maging reason ang pag-shower ko ng love na you will love me less kay basta parehas sa uban.</p>
+   <p>I hope, I hope life will be gentle saatin.</p>
+   <p>I know we still have so much to learn about each other, and I'm excited for all the little memories we have yet to make.</p>
+   <p>I may not always have the perfect words to express what I feel, but I hope you notice it in the little things I do for you.</p>
+   <p>Here's to more laughs, random conversations, silly moments, and beautiful days together. I hope we get to experience more of those.</p>
+   <p>And please remember that you are someone I genuinely feel lucky to have met.</p>
+   <p>I chose green and this kind of music because those are your favorites. Christmas is coming, and I'm so, so happyyy!</p>
+   <p class="signature">Thank you for really existing. ♡</p>
+  </div>
+
+  <section class="question-game" id="questionGame">
+   <h2>♡ 10 Questions for My Lover ♡</h2>
+   <p class="game-intro">
+    A little game for you, my babyy! Answer honestly.
+    You can choose more than one answer or write your own.
+    No wrong answers here! ♡
+   </p>
+
+   <div class="progress-track">
+    <div class="progress-fill" id="progressFill"></div>
+   </div>
+
+   <div id="questionArea">
+    <p class="question-number" id="questionNumber"></p>
+    <div class="question-text" id="questionText"></div>
+    <div id="answerOptions"></div>
+    <textarea class="custom-answer" id="customAnswer" placeholder="Or write your own answer here..."></textarea>
+    <div class="game-buttons">
+     <button type="button" id="previousButton" onclick="previousQuestion()">← Previous</button>
+     <button type="button" id="nextButton" onclick="nextQuestion()">Next →</button>
+    </div>
+   </div>
+
+   <div id="gameComplete">
+    <h3>You've reached the end! ♡</h3>
+    <p>Thank you for answering my little questions.</p>
+    <button type="button" id="submitButton" onclick="submitAnswers()">Send my answers ♡</button>
+    <p id="submitMessage" role="status"></p>
+   </div>
+
+   <p class="fine-print">
+    Your answers to the 10 main questions will be sent to the Google Form.
+    Your bonus answer stays on this page and will not be submitted.
+   </p>
+  </section>
+
+ </div>
+</div>
+
+<script>
+let decorationsCreated = false;
+let revealStarted = false;
+
+function showSurprise(){
+ const surprise=document.getElementById("surprise");
+ surprise.style.display="block";
+
+ if(!revealStarted){
+  revealStarted=true;
+  surprise.classList.add("reveal");
+
+  const music=document.getElementById("bgMusic");
+  music.volume=.35;
+  music.play().catch(()=>{});
+
+  setTimeout(()=>{
+   document.querySelector(".letter").classList.add("unfold");
+  },1800);
+
+  if(!decorationsCreated){
+   createDecorations();
+   decorationsCreated=true;
+  }
+
+  setTimeout(()=>{
+   surprise.scrollIntoView({behavior:"smooth",block:"start"});
+  },300);
+ }
+}
+
+function createDecorations(){
+ const symbols=["♡","♥","✧","✿","✨"];
+ for(let i=0;i<22;i++){
+  const d=document.createElement("div");
+  d.className="floating";
+  d.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+  d.style.left=Math.random()*100+"vw";
+  d.style.animationDelay=Math.random()*7+"s";
+  d.style.animationDuration=(7+Math.random()*5)+"s";
+  document.body.appendChild(d);
+ }
+ for(let i=0;i<25;i++){
+  const s=document.createElement("div");
+  s.className="sparkle";
+  s.textContent=["✧","✦","·","⋆"][Math.floor(Math.random()*4)];
+  s.style.left=Math.random()*100+"vw";
+  s.style.top=Math.random()*100+"vh";
+  s.style.fontSize=(10+Math.random()*15)+"px";
+  s.style.animationDelay=Math.random()*7+"s";
+  document.body.appendChild(s);
+ }
+ for(let i=0;i<12;i++){
+  const p=document.createElement("div");
+  p.className="petal";
+  p.textContent=["❀","✿","❁"][Math.floor(Math.random()*3)];
+  p.style.left=Math.random()*100+"vw";
+  p.style.animationDelay=Math.random()*10+"s";
+  p.style.animationDuration=(8+Math.random()*6)+"s";
+  p.style.fontSize=(13+Math.random()*12)+"px";
+  document.body.appendChild(p);
+ }
+}
+
+const formAction="https://docs.google.com/forms/d/e/1FAIpQLSfXYf-fzUzYAPR6sWXE3fR8OXLyxsWcvGEapBj2-pLwrSuzzQ/formResponse";
+
+const questions=[
+ {question:"What was your first impression of me?",options:["I thought you were cute.","You seemed interesting.","I wanted to know you more.","I didn't expect us to become this close."],id:"entry.1565524024"},
+ {question:"What's your favorite memory of us?",options:["Our first conversation.","Our sweetest moments.","Our funny and silly moments.","Every moment spent together."],id:"entry.356129202"},
+ {question:"What little thing do I do that makes you happy?",options:["The way I talk to you.","My random messages.","My affection and attention.","Simply being around you."],id:"entry.1190833356"},
+ {question:"When you're having a difficult day, what would you want me to do?",options:["Listen to you.","Give you reassurance.","Make you laugh.","Give you some space but stay by your side."],id:"entry.519903372"},
+ {question:"What makes you feel most loved?",options:["Words of affirmation.","Quality time.","Acts of service.","Physical affection.","Receiving thoughtful gifts."],id:"entry.1335997724"},
+ {question:"What would you love to experience with me in the future?",options:["Traveling together.","Watching sunsets.","Building our dreams together.","Simple everyday dates.","All of the above."],id:"entry.435668489"},
+ {question:"Is there something you've always wanted to tell me?",options:["How much I mean to you.","Something you've been keeping to yourself.","Your dreams for us.","Something you find difficult to express."],id:"entry.878176977"},
+ {question:"How do you think we've changed each other?",options:["We've become more understanding.","We've learned to communicate better.","We've become more mature.","We've learned what love really means."],id:"entry.535214230"},
+ {question:"What makes you feel secure in our relationship?",options:["Consistent communication.","Honesty and loyalty.","Reassurance and affection.","Trust and understanding."],id:"entry.1248901479"},
+ {question:"What's your biggest wish for our relationship?",options:["To last a lifetime.","To grow together.","To achieve our dreams together.","To never lose our connection.","All of the above."],id:"entry.537275620"},
+ {question:"BONUS: If you could relive one moment with me over and over again, which moment would you choose?",options:[],id:null}
+];
+
+let currentQuestion=0;
+let answers=questions.map(()=>({selected:[],custom:""}));
+
+function saveCurrentAnswer(){
+ answers[currentQuestion].custom=document.getElementById("customAnswer").value;
+}
+
+function displayQuestion(){
+ const q=questions[currentQuestion];
+ document.getElementById("questionNumber").textContent=
+  currentQuestion===10?"BONUS QUESTION":`QUESTION ${currentQuestion+1} OF 10`;
+ document.getElementById("questionText").textContent=q.question;
+ document.getElementById("progressFill").style.width=((currentQuestion+1)/questions.length*100)+"%";
+
+ const area=document.getElementById("answerOptions");
+ area.innerHTML="";
+
+ q.options.forEach(option=>{
+  const label=document.createElement("label");
+  label.className="answer-option";
+  const cb=document.createElement("input");
+  cb.type="checkbox";
+  cb.value=option;
+  cb.checked=answers[currentQuestion].selected.includes(option);
+  cb.addEventListener("change",function(){
+   if(this.checked){
+    if(!answers[currentQuestion].selected.includes(option)){
+     answers[currentQuestion].selected.push(option);
+    }
+   }else{
+    answers[currentQuestion].selected=answers[currentQuestion].selected.filter(x=>x!==option);
+   }
+  });
+  label.appendChild(cb);
+  label.appendChild(document.createTextNode(option));
+  area.appendChild(label);
+ });
+
+ const custom=document.getElementById("customAnswer");
+ custom.value=answers[currentQuestion].custom;
+ custom.placeholder=currentQuestion===10
+  ?"Write the moment you'd love to relive..."
+  :"Or write your own answer here...";
+
+ document.getElementById("previousButton").style.visibility=currentQuestion===0?"hidden":"visible";
+ document.getElementById("nextButton").textContent=currentQuestion===questions.length-1?"Finish ♡":"Next →";
+}
+
+function animateQuestionChange(callback){
+ const game=document.getElementById("questionGame");
+ game.classList.remove("transition-in");
+ game.classList.add("transition-out");
+
+ setTimeout(()=>{
+  callback();
+  game.classList.remove("transition-out");
+  void game.offsetWidth;
+  game.classList.add("transition-in");
+ },250);
+}
+
+function nextQuestion(){
+ saveCurrentAnswer();
+
+ if(currentQuestion<questions.length-1){
+  animateQuestionChange(()=>{
+   currentQuestion++;
+   displayQuestion();
+  });
+ }else{
+  document.getElementById("questionArea").style.display="none";
+  document.getElementById("gameComplete").style.display="block";
+  celebrate();
+ }
+}
+
+function previousQuestion(){
+ saveCurrentAnswer();
+ if(currentQuestion>0){
+  animateQuestionChange(()=>{
+   currentQuestion--;
+   displayQuestion();
+  });
+ }
+}
+
+function celebrate(){
+ const symbols=["♡","♥","✧","✿","✨","⋆"];
+ for(let i=0;i<35;i++){
+  const item=document.createElement("div");
+  item.className="celebration";
+  item.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+  item.style.left=Math.random()*100+"vw";
+  item.style.top=(55+Math.random()*35)+"vh";
+  item.style.animationDelay=Math.random()*.8+"s";
+  document.body.appendChild(item);
+  setTimeout(()=>item.remove(),3500);
+ }
+}
+
+function submitAnswers(){
+ saveCurrentAnswer();
+
+ const form=document.createElement("form");
+ form.method="POST";
+ form.action=formAction;
+ form.target="googleFormFrame";
+
+ questions.forEach((q,i)=>{
+  if(!q.id)return;
+  const vals=[...answers[i].selected];
+  const own=answers[i].custom.trim();
+  if(own)vals.push(own);
+
+  vals.forEach(value=>{
+   const input=document.createElement("input");
+   input.type="hidden";
+   input.name=q.id;
+   input.value=value;
+   form.appendChild(input);
+  });
+ });
+
+ let frame=document.getElementById("googleFormFrame");
+ if(!frame){
+  frame=document.createElement("iframe");
+  frame.name="googleFormFrame";
+  frame.id="googleFormFrame";
+  frame.title="Google Forms response";
+  frame.style.display="none";
+  document.body.appendChild(frame);
+ }
+
+ const btn=document.getElementById("submitButton");
+ btn.disabled=true;
+ btn.textContent="Sending...";
+
+ document.body.appendChild(form);
+ form.submit();
+ form.remove();
+
+ document.getElementById("submitMessage").textContent=
+  "Your answers are being submitted to the Google Form. Thank you for playing! ♡";
+ btn.textContent="Submitted ♡";
+ celebrate();
+}
+
+displayQuestion();
+</script>
+</body>
+</html>
